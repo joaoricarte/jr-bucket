@@ -2,10 +2,10 @@
     "homepage": "https://tug.org/texlive/",
     "description": "TeX Live is a cross-platform, free software distribution for the TeX typesetting system",
     "license": "LPPL,GPL2",
-    "version": "2026-11-30",
+    "version": "2026-12-07",
     "url": "http://ftp.cstug.cz/pub/tex/tlnet/install-tl.zip",
     "notes": "It is recommended to run the \"scoop hold texlive\" command to disable updates of texlive.",
-    "hash": "sha512:4da0885b614f62ee8a57d9df68844f9c4f0fa15137317f4c6ac7989f30ddfc0799099ba60daf48a2d7056bdd3292e5a4d84d43d217242a5db6ec4ba6c3e05e96",
+    "hash": "sha512:66b73c4b4334c3ef97b09442b018dfe5ca1d8b333332068c933b37cb8788795842d25193dfcff83b7200494aabcb174daf4dc8db9b2f49a3f88fb6c6e02aaa6e",
     "installer": {
         "script": [
             "Write-Host 'Invoking TeX Live installer...' -ForegroundColor DarkCyan",
