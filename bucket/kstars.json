@@ -22,13 +22,13 @@
         ]
     ],
     "checkver": {
-        "url": "https://kstars.kde.org/download/",
-        "regex": "The latest version is ([\\d.-]+),"
+        "url": "https://kstars.kde.org/download/windows/",
+        "regex": "windows/kstars-stable-(?<version>[\\d.]+)-(?<buildnumber>\\d+)-windows-cl-msvc2022-x86_64.exe"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://www.indilib.org/jdownloads/kstars/kstars-$version.exe#/dl.7z",
+                "url": "https://cdn.kde.org/ci-builds/education/kstars/stable-$version/windows/kstars-stable-$version-$buildnumber-windows-cl-msvc2022-x86_64.exe#/dl.7z",
                 "hash": {
                     "url": "$url.sha256"
                 }
