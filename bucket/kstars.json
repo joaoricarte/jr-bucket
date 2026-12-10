@@ -1,12 +1,12 @@
 {
-    "version": "3.8.5",
+    "version": "3.8.6",
     "description": "KStars is freely licensed, open source, cross-platform Astronomy Software by KDE.",
     "homepage": "https://apps.kde.org/kstars/",
     "license": "LGPL-2.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://www.indilib.org/jdownloads/kstars/kstars-3.8.5.exe#/dl.7z",
-            "hash": "643c62e6f6e37142f96ecc17f5851b0323744379310dc19d7dc06a36b0e7961e"
+            "url": "https://cdn.kde.org/ci-builds/education/kstars/stable-3.8.6/windows/kstars-stable-3.8.6-11146-windows-cl-msvc2022-x86_64.exe#/dl.7z",
+            "hash": "e91eb42ef85edff0de984d30e80e29c5c2d03d5a8776142f8d71810d111cb945"
         }
     },
     "pre_install": [
@@ -23,12 +23,12 @@
     ],
     "checkver": {
         "url": "https://kstars.kde.org/download/windows/",
-        "regex": "windows/kstars-stable-(?<version>[\\d.]+)-(?<buildnumber>\\d+)-windows-cl-msvc2022-x86_64.exe"
+        "regex": "windows/kstars-stable-([\\d.]+)-(\\d+)-windows-cl-msvc2022-x86_64.exe"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://cdn.kde.org/ci-builds/education/kstars/stable-$version/windows/kstars-stable-$version-$buildnumber-windows-cl-msvc2022-x86_64.exe#/dl.7z",
+                "url": "https://cdn.kde.org/ci-builds/education/kstars/stable-$version/windows/kstars-stable-$version-$match2-windows-cl-msvc2022-x86_64.exe#/dl.7z",
                 "hash": {
                     "url": "$url.sha256"
                 }
