@@ -1,5 +1,5 @@
 {
-    "version": "162.0b4",
+    "version": "163.0b2",
     "description": "A free email application that’s easy to set up and customize.",
     "homepage": "https://www.thunderbird.net",
     "license": "MPL-2.0",
@@ -11,12 +11,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://archive.mozilla.org/pub/thunderbird/releases/162.0b4/win64/en-US/Thunderbird%20Setup%20162.0b4.exe#/dl.7z",
-            "hash": "sha512:ee1c987ef1da8eb54c6eda355e6d659f1a126ace6260b98f160de828f3e76c50df2b67410e4aa86fb2cad654ec1a34b464018c9e20d369b52119cba2f110c3db"
+            "url": "https://archive.mozilla.org/pub/thunderbird/releases/163.0b2/win64/en-US/Thunderbird%20Setup%20163.0b2.exe#/dl.7z",
+            "hash": "sha512:eef78eb2303ad3961d446d15f1e1cc05144c2095e34d43dc2ec7d7d780569a19fc8ea36eace01cbd462dda1fe8a7b0baff7ec4fe7e8cebcb0fcbcfd3973b4f81"
         },
         "32bit": {
-            "url": "https://archive.mozilla.org/pub/thunderbird/releases/162.0b4/win32/en-US/Thunderbird%20Setup%20162.0b4.exe#/dl.7z",
-            "hash": "sha512:8031e37d3866d34903b419a46cf46396b9a175c4849ba6b3b0e8399f4d4d09a9a79df964674d6d7daf7619adfe5fa6cf72a611eefd7a42f86e92c2f58568978b"
+            "url": "https://archive.mozilla.org/pub/thunderbird/releases/163.0b2/win32/en-US/Thunderbird%20Setup%20163.0b2.exe#/dl.7z",
+            "hash": "sha512:3c110b9af245e3ef3107b130cd04c790f42c216e6ea6505ecd5f41ab576d907f33c336540c1aba9c54b924fe1868993a0b449aa20cd9956a018f3005b5c0d778"
         }
     },
     "extract_dir": "core",
