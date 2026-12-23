@@ -29,7 +29,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://download.kde.org/stable/release-service/$version/windows/kdeconnect-kde-windows-cl-msvc2026-x86_64.7z"
+                "url": "https://download.kde.org/stable/release-service/$version/windows/kdeconnect-kde-windows-cl-msvc2026-x86_64.7z",
+                "hash": {
+                    "url": "$url.sha256"
+                }
             }
         }
     }
