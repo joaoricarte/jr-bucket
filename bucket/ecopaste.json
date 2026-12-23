@@ -23,7 +23,11 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/EcoPasteHub/EcoPaste/releases/download/v$version/ecopaste-$version-windows-x64-setup.exe#/dl.7z"
+                "url": "https://github.com/EcoPasteHub/EcoPaste/releases/download/v$version/ecopaste-$version-windows-x64-setup.exe#/dl.7z",
+                "hash": {
+                    "url": "https://api.github.com/repos/EcoPasteHub/EcoPaste/releases",
+                    "jsonpath": "$..assets[?(@.browser_download_url == '$url')].digest"
+                }
             }
         }
     }
