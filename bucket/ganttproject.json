@@ -1,38 +1,47 @@
 {
-  "version": "3.4.3400",
-  "license": "GPL-3.0",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.4.3400/ganttproject-3.4.3400.zip",
-      "hash": "30b6643811155e95e9306bf5216ef831d60d1f65014b20ab8e2498d2425a1efc"
-    }
-  },
-  "homepage": "https://github.com/bardsoftware/ganttproject",
-  "description": "Free project scheduling and management app for Windows, OSX and Linux.",
-  "suggest": {
-    "Java 21+ with JavaFX": [
-      "java/liberica21-full-jdk",
-      "java/liberica25-full-jdk"
-    ]
-  },
-  "bin": "ganttproject.bat",
-  "shortcuts": [
-    [
-      "ganttproject.bat",
-      "ganttproject",
-      "",
-      "plugins\\base\\ganttproject\\resources\\icons\\ganttproject_32.ico"
-    ]
-  ],
-  "checkver": {
-    "github": "https://github.com/bardsoftware/ganttproject",
-    "regex": "https://github.com/bardsoftware/ganttproject/releases/tag/ganttproject-(?<version>[\\d\\w.]+)"
-  },
-  "autoupdate": {
+    "version": "3.4.3400",
+    "license": "GPL-3.0",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-$version/ganttproject-$version.zip"
-      }
+        "64bit": {
+            "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.4.3400/ganttproject-3.4.3400.zip",
+            "hash": "30b6643811155e95e9306bf5216ef831d60d1f65014b20ab8e2498d2425a1efc"
+        }
+    },
+    "homepage": "https://github.com/bardsoftware/ganttproject",
+    "description": "Free project scheduling and management app for Windows, OSX and Linux.",
+    "suggest": {
+        "Java 21+ with JavaFX": [
+            "java/liberica21-full-jdk",
+            "java/liberica25-full-jdk"
+        ]
+    },
+    "pre_install": [
+        "$vbs = @'",
+        "Set sh = CreateObject(\"WScript.Shell\")",
+        "dir = CreateObject(\"Scripting.FileSystemObject\").GetParentFolderName(WScript.ScriptFullName)",
+        "sh.CurrentDirectory = dir",
+        "sh.Run \"\"\"\" & dir & \"\\ganttproject.bat\"\"\", 0, False",
+        "'@",
+        "Set-Content -Path \"$dir\\ganttproject.vbs\" -Value $vbs -Encoding Ascii"
+    ],
+    "bin": "ganttproject.bat",
+    "shortcuts": [
+        [
+            "ganttproject.vbs",
+            "ganttproject",
+            "",
+            "plugins\\base\\ganttproject\\resources\\icons\\ganttproject_32.ico"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/bardsoftware/ganttproject",
+        "regex": "https://github.com/bardsoftware/ganttproject/releases/tag/ganttproject-(?<version>[\\d\\w.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-$version/ganttproject-$version.zip"
+            }
+        }
     }
-  }
 }
