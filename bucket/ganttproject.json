@@ -16,29 +16,24 @@
         ]
     },
     "pre_install": [
-        "$vbs = @'",
-        "Set sh = CreateObject(\"WScript.Shell\")",
-        "Set fso = CreateObject(\"Scripting.FileSystemObject\")",
-        "dir = fso.GetParentFolderName(WScript.ScriptFullName)",
-        "args = \"\"",
-        "For Each a In WScript.Arguments",
-        "    args = args & \" \"\"\" & fso.GetAbsolutePathName(a) & \"\"\"\"",
-        "Next",
-        "sh.CurrentDirectory = dir",
-        "sh.Run \"\"\"\" & dir & \"\\ganttproject.bat\"\"\" & args, 0, False",
-        "'@",
-        "Set-Content -Path \"$dir\\ganttproject.vbs\" -Value $vbs -Encoding Ascii",
+        "$jdk = 'liberica25-full-jdk', 'liberica21-full-jdk' | ForEach-Object { \"$(appdir $_ $global)\\current\" } | Where-Object { Test-Path \"$_\\bin\\javaw.exe\" } | Select-Object -First 1",
+        "if ($jdk) {",
+        "    New-Item -ItemType Junction -Path \"$dir\\runtime\" -Target $jdk | Out-Null",
+        "} else {",
+        "    warn 'No Liberica full JDK found. Install java/liberica21-full-jdk, then run: scoop update ganttproject --force'",
+        "}",
         "$cmd = @'",
         "@echo off",
         "setlocal",
         "set \"FILE=\"",
         "if not \"%~1\"==\"\" set \"FILE=%~f1\"",
         "pushd \"%~dp0\"",
-        "if defined FILE (call ganttproject.bat \"%FILE%\") else (call ganttproject.bat)",
+        "if defined FILE (start \"\" ganttproject.exe \"%FILE%\") else (start \"\" ganttproject.exe)",
         "popd",
         "'@",
         "Set-Content -Path \"$dir\\gp-launch.cmd\" -Value $cmd -Encoding Ascii"
     ],
+    "pre_uninstall": "if (Test-Path \"$dir\\runtime\") { (Get-Item \"$dir\\runtime\").Delete() }",
     "bin": [
         [
             "gp-launch.cmd",
@@ -47,10 +42,8 @@
     ],
     "shortcuts": [
         [
-            "ganttproject.vbs",
-            "ganttproject",
-            "",
-            "plugins\\base\\ganttproject\\resources\\icons\\ganttproject_32.ico"
+            "ganttproject.exe",
+            "ganttproject"
         ]
     ],
     "checkver": {
