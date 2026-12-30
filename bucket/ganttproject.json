@@ -18,13 +18,33 @@
     "pre_install": [
         "$vbs = @'",
         "Set sh = CreateObject(\"WScript.Shell\")",
-        "dir = CreateObject(\"Scripting.FileSystemObject\").GetParentFolderName(WScript.ScriptFullName)",
+        "Set fso = CreateObject(\"Scripting.FileSystemObject\")",
+        "dir = fso.GetParentFolderName(WScript.ScriptFullName)",
+        "args = \"\"",
+        "For Each a In WScript.Arguments",
+        "    args = args & \" \"\"\" & fso.GetAbsolutePathName(a) & \"\"\"\"",
+        "Next",
         "sh.CurrentDirectory = dir",
-        "sh.Run \"\"\"\" & dir & \"\\ganttproject.bat\"\"\", 0, False",
+        "sh.Run \"\"\"\" & dir & \"\\ganttproject.bat\"\"\" & args, 0, False",
         "'@",
-        "Set-Content -Path \"$dir\\ganttproject.vbs\" -Value $vbs -Encoding Ascii"
+        "Set-Content -Path \"$dir\\ganttproject.vbs\" -Value $vbs -Encoding Ascii",
+        "$cmd = @'",
+        "@echo off",
+        "setlocal",
+        "set \"FILE=\"",
+        "if not \"%~1\"==\"\" set \"FILE=%~f1\"",
+        "pushd \"%~dp0\"",
+        "if defined FILE (call ganttproject.bat \"%FILE%\") else (call ganttproject.bat)",
+        "popd",
+        "'@",
+        "Set-Content -Path \"$dir\\gp-launch.cmd\" -Value $cmd -Encoding Ascii"
     ],
-    "bin": "ganttproject.bat",
+    "bin": [
+        [
+            "gp-launch.cmd",
+            "ganttproject"
+        ]
+    ],
     "shortcuts": [
         [
             "ganttproject.vbs",
