@@ -9,19 +9,10 @@
     },
     "homepage": "https://github.com/bardsoftware/ganttproject",
     "description": "Free project scheduling and management app for Windows, OSX and Linux.",
-    "suggest": {
-        "Java 21+ with JavaFX": [
-            "java/liberica21-full-jdk",
-            "java/liberica25-full-jdk"
-        ]
-    },
+    "depends": "java/liberica25-full-jdk",
     "pre_install": [
-        "$jdk = 'liberica25-full-jdk', 'liberica21-full-jdk' | ForEach-Object { \"$(appdir $_ $global)\\current\" } | Where-Object { Test-Path \"$_\\bin\\javaw.exe\" } | Select-Object -First 1",
-        "if ($jdk) {",
-        "    New-Item -ItemType Junction -Path \"$dir\\runtime\" -Target $jdk | Out-Null",
-        "} else {",
-        "    warn 'No Liberica full JDK found. Install java/liberica21-full-jdk, then run: scoop update ganttproject --force'",
-        "}",
+        "$jdk = \"$(appdir liberica25-full-jdk $global)\\current\"",
+        "New-Item -ItemType Junction -Path \"$dir\\runtime\" -Target $jdk | Out-Null",
         "$cmd = @'",
         "@echo off",
         "setlocal",
