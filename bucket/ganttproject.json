@@ -18,14 +18,14 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/bardsoftware/ganttproject",
-        "regex": "/ganttproject-(?<version>[\\d\\w.]+)/ganttproject-(?<long>[\\d.\\w.-]+)\\.zip"
+        "github": "https://github.com/bardsoftware/ganttproject/releases",
+        "regex": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-(?<version>[\\d\\w.]+)/ganttproject-(?<long>[\\d.\\w.-]+)\\.zip"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-$matchVersion/ganttproject-$matchLong.zip",
-                "extract_dir": "ganttproject-$matchLong"
+                "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-$version/ganttproject-$version.zip",
+                "extract_dir": "ganttproject-$version"
             }
         }
     }
