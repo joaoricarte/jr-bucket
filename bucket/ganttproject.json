@@ -18,7 +18,7 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/bardsoftware/ganttproject",
+        "github": "https://github.com/bardsoftware/ganttproject/releases/latest",
         "regex": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-(?<version>[\\d\\w.]+)/ganttproject-(?<long>[\\d.\\w.-]+)\\.zip"
     },
     "autoupdate": {
